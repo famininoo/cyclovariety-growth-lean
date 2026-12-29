@@ -103,9 +103,55 @@ Cyclo.asymptotic : Filter.Tendsto (fun k => Cyclo.cycloMeasure k / Real.log ↑k
 'Cyclo.explicit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cyclo.eventual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cyclo.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclo.Normal.opposite_iff {k : ℕ} (hk : 0 < k) (i : Fin k) : (∃ j, Cyclo.vector k i + Cyclo.vector k j = 0) ↔ Even k
+Cyclo.Normal.exact_variance {k : ℕ} (hk : 0 < k) (u : ℂ) :
+  ∫ (x : Cyclo.Torus k.totient), (u * Cyclo.sumAt (Cyclo.vector k) x).re ^ 2 =
+    ↑k * if Even k then u.re ^ 2 else ‖u‖ ^ 2 / 2
+Cyclo.Normal.row_variance {k r m : ℕ} (hk : k = (r + 1) * m) (hm : 0 < m) (hd : r * m.totient ≤ k.totient) (hr : 2 ≤ r)
+  (i : Fin (r + 1)) (u : ℂ) :
+  ∫ (x : Cyclo.Torus k.totient), (u * Cyclo.sumAt (Cyclo.Blocks.row hk i) x).re ^ 2 =
+    ↑m * if Even k then u.re ^ 2 else ‖u‖ ^ 2 / 2
+Cyclo.Normal.parity {k r m : ℕ} (hk : k = (r + 1) * m) (hm : 0 < m) (hd : r * m.totient ≤ k.totient) (hr : 2 ≤ r) :
+  Even k ↔ Even m
+Cyclo.Normal.mean_third {d m : ℕ} {v : Fin m → Cyclo.Vec d} (u : ℂ) (h : Cyclo.Circular v) (hm : 0 < m) :
+  ∫ (x : Cyclo.Torus d), |Cyclo.Normal.obs u v x| ^ 3 ≤ Cyclo.Normal.thirdConstant u * √↑m ^ 3
+Cyclo.Normal.single_error {d m : ℕ} {v : Fin m → Cyclo.Vec d} (u : ℂ) {t b : ℝ} (h : Cyclo.Circular v)
+  (hn : ∀ (i : Fin m), v i ≠ 0) (hm : 0 < m) (ht : 0 ≤ t)
+  (hv : ∫ (x : Cyclo.Torus d), Cyclo.Normal.obs u v x ^ 2 = ↑m * b) :
+  ‖Cyclo.Normal.phi u v t - (1 - ↑((t * √↑m) ^ 2 * b / 2))‖ ≤ 8 * Cyclo.Normal.thirdConstant u * (t * √↑m) ^ 3
+Cyclo.Normal.product_gap {k r m : ℕ} {t : ℝ} (hk : k = (r + 1) * m) (hm : 0 < m) (hd : r * m.totient ≤ k.totient)
+  (hr : 2 ≤ r) (u : ℂ) (ht : 0 ≤ t) (hl : t * √↑m ≤ 1) :
+  have q := t * √↑m;
+  have b := Cyclo.Normal.varianceAt k u;
+  have w := Cyclo.Normal.gaussian (q ^ 2 * b / 2);
+  ‖Cyclo.Normal.phi u (Cyclo.vector k) t - w ^ r‖ ≤ 2 * ‖u‖ * q + ↑r * (Cyclo.Normal.constant u b * q ^ 3)
+Cyclo.Normal.distance {k r m : ℕ} (hk : k = (r + 1) * m) (hm : 0 < m) (hd : r * m.totient ≤ k.totient) (hr : 2 ≤ r)
+  (u : ℂ) : ‖Cyclo.Normal.test k u - Cyclo.Normal.target k u‖ ≤ Cyclo.Normal.cost u * ((√↑k)⁻¹ * √↑m)
+Cyclo.Normal.characteristic (u : ℂ) :
+  Filter.Tendsto (fun k => Cyclo.Normal.test k u - Cyclo.Normal.target k u) Filter.atTop (nhds 0)
+Cyclo.Normal.even_limit (u : ℂ) :
+  Filter.Tendsto (fun n => Cyclo.Normal.test (2 * n) u) Filter.atTop (nhds (Cyclo.Normal.gaussian (u.re ^ 2 / 2)))
+Cyclo.Normal.odd_limit (u : ℂ) :
+  Filter.Tendsto (fun n => Cyclo.Normal.test (2 * n + 1) u) Filter.atTop (nhds (Cyclo.Normal.gaussian (‖u‖ ^ 2 / 4)))
+Cyclo.Normal.even_law : Filter.Tendsto (fun n => Cyclo.Normal.law (2 * n)) Filter.atTop (nhds Cyclo.Normal.realLaw)
+Cyclo.Normal.odd_law :
+  Filter.Tendsto (fun n => Cyclo.Normal.law (2 * n + 1)) Filter.atTop (nhds Cyclo.Normal.circularLaw)
+'Cyclo.Normal.opposite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Normal.exact_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Normal.row_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Normal.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Normal.mean_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Normal.single_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Normal.product_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Normal.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Normal.characteristic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Normal.even_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Normal.odd_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Normal.even_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Normal.odd_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Imported Cyclo, 26 targets
-Reachable declarations 58957, including 146 in Cyclo
+Imported Cyclo, 39 targets
+Reachable declarations 64445, including 231 in Cyclo
 Reachable axioms [Quot.sound, Classical.choice, propext]
 PASS Cyclo.chord
 PASS Cyclo.energy_bound
@@ -133,6 +179,19 @@ PASS Cyclo.Sharp.sampled
 PASS Cyclo.explicit_lower
 PASS Cyclo.eventual_lower
 PASS Cyclo.asymptotic
+PASS Cyclo.Normal.opposite_iff
+PASS Cyclo.Normal.exact_variance
+PASS Cyclo.Normal.row_variance
+PASS Cyclo.Normal.parity
+PASS Cyclo.Normal.mean_third
+PASS Cyclo.Normal.single_error
+PASS Cyclo.Normal.product_gap
+PASS Cyclo.Normal.distance
+PASS Cyclo.Normal.characteristic
+PASS Cyclo.Normal.even_limit
+PASS Cyclo.Normal.odd_limit
+PASS Cyclo.Normal.even_law
+PASS Cyclo.Normal.odd_law
 All selected proofs replayed in the fresh Lean kernel.
 
 SHA-256 digests of Lean sources
@@ -154,5 +213,13 @@ a963767b0adef41097ebb034acc4864e035c653ced2b49e9b1c2eb865bb0a4a6  Cyclo/Sharp/De
 ae7a2ca883b38c1901ac58c27ec2866d2b4250de59d69858365cfb5a5efefcf2  Cyclo/Sharp/Variance.lean
 cb016c3a86a388d966667c78624d48dd56c4690bef5ea34cfb362d39ceecfeef  Cyclo/Sharp/Product.lean
 414bcdcfb68877ce2a0651bf78186e7aaac60b727cbdd6684f3eca9abe86eece  Cyclo/Sharp/Asymptotic.lean
-bb48999880895d91c71d372c6776a19293f0de10dee3a7bc93dcf706a86c2e66  Cyclo.lean
+9edddea0cd0b241f14897743ee7d4183b15f78154ae5496fcf71e42809a99670  Cyclo/Normal/ExactRoots.lean
+c0b4d9420700faeb64eadc3e1f6273c42fdc8efabf7d8490c0eafe57429c3890  Cyclo/Normal/Exact.lean
+f1724040fe586076c1463e049cb002d0650eea838eebe903ac2e9b453b187668  Cyclo/Normal/Taylor.lean
+1415fd16ecb0cc6a318ec36f6e91996aac4560695d7b4a1baf8146b8d1bd7832  Cyclo/Normal/Single.lean
+e1d45fc677fbbffc03d21f9d512f13acef329e62327ec4ae1870854e2db09ff4  Cyclo/Normal/Approx.lean
+07713c71188ded9ebc4f96f8e8b03d4fd0cb5076e7e8f23a1cd9b657392f8b61  Cyclo/Normal/Product.lean
+e293016fd7f05184b317d19e7e8ac19233a0f50ef53b5182f93dda8485f8ff82  Cyclo/Normal/Limit.lean
+716a9f78acd7bf1ee59def9a15e9892fbea2f584f4ca912c40469e04d3b4cb31  Cyclo/Normal/Law.lean
+29023fee9147949f9a32321fcea8bd01520640d0349c8e419ea60ff7d0c480fa  Cyclo.lean
 37d3099836a81cfa067a2f0f5df6105b62c230bfb21130540eec114444638c56  Verify.lean

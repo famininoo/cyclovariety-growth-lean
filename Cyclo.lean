@@ -1,3 +1,4 @@
+import Cyclo.Normal.Law
 import Cyclo.Sharp.Asymptotic
 import Cyclo.Result
 
@@ -56,3 +57,30 @@ import Cyclo.Result
 #print axioms Cyclo.explicit_lower
 #print axioms Cyclo.eventual_lower
 #print axioms Cyclo.asymptotic
+
+#check Cyclo.Normal.opposite_iff
+#check Cyclo.Normal.exact_variance
+#check Cyclo.Normal.row_variance
+#check Cyclo.Normal.parity
+#check Cyclo.Normal.mean_third
+#check Cyclo.Normal.single_error
+#check Cyclo.Normal.product_gap
+#check Cyclo.Normal.distance
+#check Cyclo.Normal.characteristic
+#check Cyclo.Normal.even_limit
+#check Cyclo.Normal.odd_limit
+#check Cyclo.Normal.even_law
+#check Cyclo.Normal.odd_law
+#print axioms Cyclo.Normal.opposite_iff
+#print axioms Cyclo.Normal.exact_variance
+#print axioms Cyclo.Normal.row_variance
+#print axioms Cyclo.Normal.parity
+#print axioms Cyclo.Normal.mean_third
+#print axioms Cyclo.Normal.single_error
+#print axioms Cyclo.Normal.product_gap
+#print axioms Cyclo.Normal.distance
+#print axioms Cyclo.Normal.characteristic
+#print axioms Cyclo.Normal.even_limit
+#print axioms Cyclo.Normal.odd_limit
+#print axioms Cyclo.Normal.even_law
+#print axioms Cyclo.Normal.odd_law

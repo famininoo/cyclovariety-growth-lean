@@ -6,6 +6,8 @@ $$
 $$
 See [the proof](ASYMPTOTIC.md) and [the Lean limit theorem](Cyclo/Sharp/Asymptotic.lean). The argument uses independent cyclotomic blocks and a finite trigonometric test at the origin. No condition on the number or sizes of the prime factors is imposed.
 
+The normalized walks also have [weak Gaussian limits](NORMAL.md) for all even and odd orders, with an explicit error bound for each test direction. See [the formal probability statements](Cyclo/Normal/Law.lean).
+
 This repository also supplies an AI-assisted proof in Lean of the lower bound in **Conjecture 9.2.1** of Gunther Cornelissen, David Hokken and Berend Ringeling, [*The asymptotic Mahler measure of Gaussian periods*](https://doi.org/10.1112/plms.70198), [arXiv:2507.09303](https://arxiv.org/abs/2507.09303). The estimate holds for every integer $k\ge2$.
 
 $$

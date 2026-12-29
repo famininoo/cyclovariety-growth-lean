@@ -24,3 +24,16 @@ Cyclo.Sharp.sampled
 Cyclo.explicit_lower
 Cyclo.eventual_lower
 Cyclo.asymptotic
+Cyclo.Normal.opposite_iff
+Cyclo.Normal.exact_variance
+Cyclo.Normal.row_variance
+Cyclo.Normal.parity
+Cyclo.Normal.mean_third
+Cyclo.Normal.single_error
+Cyclo.Normal.product_gap
+Cyclo.Normal.distance
+Cyclo.Normal.characteristic
+Cyclo.Normal.even_limit
+Cyclo.Normal.odd_limit
+Cyclo.Normal.even_law
+Cyclo.Normal.odd_law
