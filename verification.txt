@@ -1,0 +1,96 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+
+Source modules were compiled with the pinned local Mathlib cache.
+Cyclo.chord {a b c d : ℂ} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hc : ‖c‖ = 1) (hd : ‖d‖ = 1) (he : a + b = c + d)
+  (hne : a + b ≠ 0) : c = a ∨ c = b
+Cyclo.energy_bound {k : ℕ} {G : Type} [AddCommGroup G] {v : Fin k → G} (h : Cyclo.Circular v) :
+  Cyclo.energy v ≤ 3 * ↑k ^ 2
+Cyclo.chi_prod {d : ℕ} (v : Cyclo.Vec d) (x : Cyclo.Torus d) : Cyclo.chi v x = ∏ i, Cyclo.phase (x i) ^ v i
+Cyclo.orthogonal {d : ℕ} (v : Cyclo.Vec d) : ∫ (x : Cyclo.Torus d), Cyclo.chi v x = if v = 0 then 1 else 0
+Cyclo.jensen {d k : ℕ} (v : Fin k → Cyclo.Vec d) :
+  Cyclo.measure v = ∫ (x : Cyclo.Torus d), Real.log (max 1 ‖Cyclo.sumAt v x‖)
+Cyclo.second {d k : ℕ} {v : Fin k → Cyclo.Vec d} (h : Function.Injective v) :
+  ∫ (x : Cyclo.Torus d), ‖Cyclo.sumAt v x‖ ^ 2 = ↑k
+Cyclo.fourth {d k : ℕ} (v : Fin k → Cyclo.Vec d) : ∫ (x : Cyclo.Torus d), ‖Cyclo.sumAt v x‖ ^ 4 = Cyclo.energy v
+Cyclo.fourth_le {d k : ℕ} {v : Fin k → Cyclo.Vec d} (h : Cyclo.Circular v) :
+  ∫ (x : Cyclo.Torus d), ‖Cyclo.sumAt v x‖ ^ 4 ≤ 3 * ↑k ^ 2
+Cyclo.lower_polynomial {t b a : ℝ} (ht : 0 ≤ t) (hb : 1 ≤ b) (ha : b ≤ a) :
+  Real.log b * (2 * (3 * a ^ 2) * (a - b) * (t ^ 2 - b) - (a - b) ^ 2 * (t ^ 2 - b) ^ 2) ≤
+    2 * (3 * a ^ 2) ^ 2 * Real.log (max 1 t)
+Cyclo.from_moments {Ω : Type} [MeasureTheory.MeasureSpace Ω] [MeasureTheory.IsProbabilityMeasure MeasureTheory.volume]
+  {R : Ω → ℝ} (hnn : ∀ (x : Ω), 0 ≤ R x)
+  (hi : MeasureTheory.Integrable (fun x => Real.log (max 1 (R x))) MeasureTheory.volume)
+  (hi₂ : MeasureTheory.Integrable (fun x => R x ^ 2) MeasureTheory.volume)
+  (hi₄ : MeasureTheory.Integrable (fun x => R x ^ 4) MeasureTheory.volume) {a : ℝ} (ha : 1 < a)
+  (h2 : ∫ (x : Ω), R x ^ 2 = a) (h4 : ∫ (x : Ω), R x ^ 4 ≤ 3 * a ^ 2) {b : ℝ} (hb : 1 ≤ b) (hba : b ≤ a) :
+  (a - b) ^ 2 * Real.log b ≤ 6 * a ^ 2 * ∫ (x : Ω), Real.log (max 1 (R x))
+Cyclo.upper_moment {Ω : Type} [MeasureTheory.MeasureSpace Ω] [MeasureTheory.IsProbabilityMeasure MeasureTheory.volume]
+  {R : Ω → ℝ} (hi : MeasureTheory.Integrable (fun x => Real.log (max 1 (R x))) MeasureTheory.volume)
+  (hi₂ : MeasureTheory.Integrable (fun x => R x ^ 2) MeasureTheory.volume) {a : ℝ} (ha : 1 < a)
+  (h2 : ∫ (x : Ω), R x ^ 2 = a) : ∫ (x : Ω), Real.log (max 1 (R x)) ≤ Real.log (a + 1) / 2
+Cyclo.growth {d k : ℕ} {v : Fin k → Cyclo.Vec d} (h : Cyclo.Circular v) (hk : 2 ≤ k) :
+  Real.log ↑k / 192 ≤ Cyclo.measure v ∧ Cyclo.measure v ≤ Real.log (↑k + 1) / 2
+Cyclo.power {k : ℕ} (hk : 0 < k) {z : ℂ} (h : IsPrimitiveRoot z k) (i : Fin k) :
+  (Cyclo.label k.totient z) (Cyclo.vector k i) = z ^ ↑i
+Cyclo.circular {k : ℕ} (hk : 0 < k) : Cyclo.Circular (Cyclo.vector k)
+Cyclo.cyclovariety_growth (k : ℕ) (hk : 2 ≤ k) :
+  Real.log ↑k / 192 ≤ Cyclo.cycloMeasure k ∧ Cyclo.cycloMeasure k ≤ Real.log (↑k + 1) / 2
+Cyclo.cyclovariety_cutoff (k : ℕ) (hk : 2 ≤ k) (b : ℝ) (hb : 1 ≤ b) (hbk : b ≤ ↑k) :
+  (↑k - b) ^ 2 * Real.log b ≤ 6 * ↑k ^ 2 * Cyclo.cycloMeasure k
+Cyclo.conjecture_9_2_1 (κ : ℕ → ℕ) (n : ℕ) : Real.log ↑(κ n) ≤ 192 * Cyclo.cycloMeasure (κ n)
+Cyclo.logarithmic_slope {δ : ℝ} (hδ : 0 < δ) (hu : δ ≤ 1) (k : ℕ) (hk : 2 ≤ k) (ht : 1 ≤ δ * ↑k) :
+  (1 - δ) ^ 2 / 6 * (Real.log ↑k + Real.log δ) ≤ Cyclo.cycloMeasure k
+'Cyclo.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.chi_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.fourth_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.lower_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.from_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.upper_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.circular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.cyclovariety_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.cyclovariety_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.conjecture_9_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.logarithmic_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Imported Cyclo, 18 targets
+Reachable declarations 52419, including 62 in Cyclo
+Reachable axioms [Quot.sound, Classical.choice, propext]
+PASS Cyclo.chord
+PASS Cyclo.energy_bound
+PASS Cyclo.chi_prod
+PASS Cyclo.orthogonal
+PASS Cyclo.jensen
+PASS Cyclo.second
+PASS Cyclo.fourth
+PASS Cyclo.fourth_le
+PASS Cyclo.lower_polynomial
+PASS Cyclo.from_moments
+PASS Cyclo.upper_moment
+PASS Cyclo.growth
+PASS Cyclo.power
+PASS Cyclo.circular
+PASS Cyclo.cyclovariety_growth
+PASS Cyclo.cyclovariety_cutoff
+PASS Cyclo.conjecture_9_2_1
+PASS Cyclo.logarithmic_slope
+All selected proofs replayed in the fresh Lean kernel.
+
+SHA-256 digests of Lean sources
+
+394ed31f13a41e939b50d892d5c476983fcf47b3f2de471cb4b9b4f016efaa91  Cyclo/Energy.lean
+bb43d38f956a7195ee2b2d99e59b5533bad17c473809a05379962349fe372285  Cyclo/Wave.lean
+3aef09043b7635ca22a1f047df419790e34d99a5d70e4dfb97d75042e4401644  Cyclo/Cyclotomic.lean
+a3765757ea5818f8341d304376f44a9ae0d56bb0065005f385d18eee549963b3  Cyclo/Minorant.lean
+4c8140ab02df43e7d29cb713e22d11212ccdfb6d0962bcece1441d139f64efee  Cyclo/Moments.lean
+b1879faab308c3395595592cdb2f5b0eae2f50b857b42ed8c8437396422a0383  Cyclo/Growth.lean
+3e8296d6b4e011079b0db9342f92b646f42cf4d201cc406f33840f21f71a3a83  Cyclo/Result.lean
+469a51413cad662ef8704df3149a101e862362c655152ca1556f72c566e7d0f0  Cyclo.lean
+37d3099836a81cfa067a2f0f5df6105b62c230bfb21130540eec114444638c56  Verify.lean
