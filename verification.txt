@@ -149,9 +149,236 @@ Cyclo.Normal.odd_law :
 'Cyclo.Normal.odd_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cyclo.Normal.even_law' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cyclo.Normal.odd_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclo.Transfer.second_mod {p k : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hw : IsPrimitiveRoot w k) :
+  ∑ a, ‖Cyclo.Transfer.sumMod k w a‖ ^ 2 = ↑p * ↑k
+Cyclo.Transfer.fourth_mod {p k : ℕ} [Fact (Nat.Prime p)] (w : ZMod p) :
+  ∑ a, ‖Cyclo.Transfer.sumMod k w a‖ ^ 4 = ↑p * Cyclo.energy fun i => w ^ ↑i
+Cyclo.Transfer.normalized_energy {K : Type} [Field K] {w : K} {k : ℕ} (hk : 0 < k) (hw : IsPrimitiveRoot w k) :
+  (Cyclo.energy fun i => w ^ ↑i) = ↑k * ↑{t | 1 + w ^ ↑t.1 = w ^ ↑t.2.1 + w ^ ↑t.2.2}.card
+Cyclo.Transfer.energy_eq {K : Type} [Field K] {w z : K} {k : ℕ} (hk : 0 < k) (hw : IsPrimitiveRoot w k)
+  (hz : IsPrimitiveRoot z k) : (Cyclo.energy fun i => w ^ ↑i) = Cyclo.energy fun i => z ^ ↑i
+Cyclo.Transfer.lift_polynomial {k p : ℕ} [Fact (Nat.Prime p)] (hk : 0 < k) {M : ℕ} (hp : M ^ k.totient < p) {w : ZMod p}
+  (hw : IsPrimitiveRoot w k) {ζ : ℂ} (hz : IsPrimitiveRoot ζ k) {f : Polynomial ℤ}
+  (hb : ∀ (z : ℂ), IsPrimitiveRoot z k → ‖(Polynomial.aeval z) f‖ ≤ ↑M) (h : (Polynomial.aeval w) f = 0) :
+  (Polynomial.aeval ζ) f = 0
+Cyclo.Transfer.chord_lift {k p : ℕ} [Fact (Nat.Prime p)] (hk : 0 < k) (hp : 4 ^ k.totient < p) {w : ZMod p}
+  (hw : IsPrimitiveRoot w k) {ζ : ℂ} (hz : IsPrimitiveRoot ζ k) (a b c d : Fin k)
+  (h : w ^ ↑a + w ^ ↑b = w ^ ↑c + w ^ ↑d) : ζ ^ ↑a + ζ ^ ↑b = ζ ^ ↑c + ζ ^ ↑d
+Cyclo.Transfer.common_root_power {r p : ℕ} [Fact (Nat.Prime p)] {m n : ℕ} {f g : Polynomial ℤ} {z : Fin r → ZMod p}
+  (hr : r ≤ m + n) (hf : f.natDegree ≤ m) (hg : g.natDegree ≤ n) (hz : Function.Injective z)
+  (hzf : ∀ (i : Fin r), (Polynomial.aeval (z i)) f = 0) (hzg : ∀ (i : Fin r), (Polynomial.aeval (z i)) g = 0) :
+  p ^ r ∣ (f.resultant g m n).natAbs
+Cyclo.Transfer.many_dvd {p : ℕ} [Fact (Nat.Prime p)] {k : ℕ} (hk : 0 < k) {w : ZMod p} (hw : IsPrimitiveRoot w k)
+  (f : Polynomial ℤ) :
+  p ^ {z ∈ primitiveRoots k (ZMod p) | (Polynomial.aeval z) f = 0}.card ∣ (Cyclo.Transfer.res k f).natAbs
+Cyclo.Transfer.finite_energy {k p : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hk : 0 < k) (hp : 4 ^ k.totient < p)
+  (hw : IsPrimitiveRoot w k) : (Cyclo.energy fun i => w ^ ↑i) ≤ 3 * ↑k ^ 2
+Cyclo.Transfer.finite_bounds {k p : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hk : 2 ≤ k) (h0 : 576 ≤ p)
+  (hp : 4 ^ k.totient < p) (hw : IsPrimitiveRoot w k) :
+  Real.log ↑k / 576 ≤ Cyclo.Transfer.average k w ∧ Cyclo.Transfer.average k w ≤ Real.log ↑k
+Cyclo.Transfer.comparison {k p : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hk : 2 ≤ k) (h0 : 576 ≤ p)
+  (hp : 4 ^ k.totient < p) (hw : IsPrimitiveRoot w k) :
+  Cyclo.cycloMeasure k / 576 ≤ Cyclo.Transfer.average k w ∧ Cyclo.Transfer.average k w ≤ 192 * Cyclo.cycloMeasure k
+Cyclo.Transfer.certificate_bounds {k : ℕ} (hk : 0 < k) :
+  0 < Cyclo.Transfer.certificate k ∧ Cyclo.Transfer.certificate k ≤ (4 ^ k ^ 2) ^ (k.totient * k)
+Cyclo.Transfer.exceptional_dvd {k p : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hk : 0 < k) (hw : IsPrimitiveRoot w k)
+  (he : 4 * ↑k ^ 2 < Cyclo.energy fun i => w ^ ↑i) : p ^ (k.totient * k) ∣ Cyclo.Transfer.certificate k
+Cyclo.Transfer.bad_product {k : ℕ} (hk : 0 < k) (P : Finset ℕ) (hp : ∀ p ∈ P, Nat.Prime p ∧ Cyclo.Transfer.Bad k p) :
+  ∏ p ∈ P, p ≤ 4 ^ k ^ 2
+Cyclo.Transfer.exceptional_bound (X Y K : ℕ) (hx : 1 ≤ X) : X ^ (Cyclo.Transfer.exceptions X Y K).card ≤ 4 ^ K ^ 3
+Cyclo.Transfer.exceptional_log (X Y K : ℕ) (hx : 1 < X) :
+  ↑(Cyclo.Transfer.exceptions X Y K).card * Real.log ↑X ≤ ↑K ^ 3 * Real.log 4
+Cyclo.Transfer.relative_density {K : ℕ → ℕ} (hK : ∀ᶠ (X : ℕ) in Filter.atTop, K X ^ 3 ≤ X) :
+  Filter.Tendsto (fun X => ↑(Cyclo.Transfer.exceptions X (2 * X) (K X)).card / ↑X) Filter.atTop (nhds 0)
+Cyclo.Transfer.conjugate_iff {p : ℕ} [NeZero p] (k : ℕ) (w : ZMod p) (z : ℂ) :
+  IsConjRoot ℚ (Cyclo.Transfer.gaussian k w) z ↔ ∃ u, Cyclo.Transfer.sumMod k w ↑u = z
+Cyclo.Transfer.equals_iff {p k : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hw : IsPrimitiveRoot w k) (hk : 0 < k)
+  (a b : ZMod p) : Cyclo.Transfer.sumMod k w a = Cyclo.Transfer.sumMod k w b ↔ ∃ i, a * w ^ ↑i = b
+Cyclo.Transfer.mem_conjugates {p : ℕ} [Fact (Nat.Prime p)] (k : ℕ) (w : ZMod p) (z : ℂ) :
+  z ∈ Cyclo.Transfer.conjugates k w ↔ ∃ a, Cyclo.Transfer.unitSum k w a = z
+Cyclo.Transfer.degree_times {p k : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hw : IsPrimitiveRoot w k) (hk : 0 < k) :
+  (minpoly ℚ (Cyclo.Transfer.gaussian k w)).natDegree * k = p - 1
+Cyclo.Transfer.gaussian_degree {p k n : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hw : IsPrimitiveRoot w k) (hk : 0 < k)
+  (hp : p = k * n + 1) : (minpoly ℚ (Cyclo.Transfer.gaussian k w)).natDegree = n
+Cyclo.Transfer.samples_eq_roots {p k : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hw : IsPrimitiveRoot w k) (hk : 0 < k)
+  (f : ℂ → ℝ) : ∑ a, f (Cyclo.Transfer.sumMod k w ↑a) = ↑k * (Multiset.map f (Cyclo.Transfer.minimal k w).roots).sum
+Cyclo.Transfer.log_sum_mod {p k : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hw : IsPrimitiveRoot w k) (hk : 0 < k) :
+  ∑ a ∈ Finset.univ.erase 0, Real.log (max 1 ‖Cyclo.Transfer.sumMod k w a‖) =
+    ↑k * (Cyclo.Transfer.minimal k w).logMahlerMeasure
+Cyclo.Transfer.log_average_mod {p k n : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hw : IsPrimitiveRoot w k) (hk : 0 < k)
+  (hp : p = k * n + 1) :
+  (∑ a ∈ Finset.univ.erase 0, Real.log (max 1 ‖Cyclo.Transfer.sumMod k w a‖)) / (↑p - 1) =
+    (Cyclo.Transfer.minimal k w).logMahlerMeasure / ↑n
+Cyclo.Transfer.log_all_mod {p k : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hw : IsPrimitiveRoot w k) (hk : 0 < k) :
+  ∑ a, Real.log (max 1 ‖Cyclo.Transfer.sumMod k w a‖) = Real.log ↑k + ↑k * (Cyclo.Transfer.minimal k w).logMahlerMeasure
+Cyclo.Transfer.gaussian_integral_int {p : ℕ} [Fact (Nat.Prime p)] (k : ℕ) (w : ZMod p) :
+  IsIntegral ℤ (Cyclo.Transfer.gaussian k w)
+Cyclo.Transfer.integer_average {p k n : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hw : IsPrimitiveRoot w k) (hk : 0 < k)
+  (hp : p = k * n + 1) :
+  (minpoly ℤ (Cyclo.Transfer.gaussian k w)).Monic ∧
+    (minpoly ℤ (Cyclo.Transfer.gaussian k w)).natDegree = n ∧
+      (∑ a ∈ Finset.univ.erase 0, Real.log (max 1 ‖Cyclo.Transfer.sumMod k w a‖)) / (↑p - 1) =
+        (Polynomial.map (algebraMap ℤ ℂ) (minpoly ℤ (Cyclo.Transfer.gaussian k w))).logMahlerMeasure / ↑n
+Cyclo.Transfer.exists_generator {k p n : ℕ} [Fact (Nat.Prime p)] (hn : 0 < n) (hp : p = k * n + 1) :
+  ∃ w, IsPrimitiveRoot w k
+Cyclo.Transfer.direct {k p n : ℕ} [Fact (Nat.Prime p)] (hk : 2 ≤ k) (hp : p = k * n + 1) (h0 : 576 ≤ p)
+  (hl : 4 ^ k.totient < p) {w : ZMod p} (hw : IsPrimitiveRoot w k) :
+  Cyclo.cycloMeasure k / 576 ≤ Cyclo.Transfer.normalizedMeasure k w n ∧
+    Cyclo.Transfer.normalizedMeasure k w n ≤ 192 * Cyclo.cycloMeasure k
+Cyclo.Transfer.simultaneous_comparison {k p n X Y K : ℕ} [Fact (Nat.Prime p)] (hx : 576 ≤ X) (hn : n ∈ Finset.Ioc X Y)
+  (h : n ∉ Cyclo.Transfer.exceptions X Y K) (hk : 2 ≤ k) (hle : k ≤ K) (hp : p = k * n + 1) :
+  (∃ w, IsPrimitiveRoot w k) ∧
+    ∀ (w : ZMod p),
+      IsPrimitiveRoot w k →
+        (minpoly ℤ (Cyclo.Transfer.gaussian k w)).natDegree = n ∧
+          (Real.log ↑k / 576 ≤ Cyclo.Transfer.normalizedMeasure k w n ∧
+              Cyclo.Transfer.normalizedMeasure k w n ≤ Real.log ↑k) ∧
+            Cyclo.cycloMeasure k / 576 ≤ Cyclo.Transfer.normalizedMeasure k w n ∧
+              Cyclo.Transfer.normalizedMeasure k w n ≤ 192 * Cyclo.cycloMeasure k
+Cyclo.Transfer.global_count (X D : ℕ) (hd : 576 ≤ D) :
+  ↑(Cyclo.Transfer.exceptionalIndices X).card ≤ ↑D + 1 + ↑X * (Real.log 4 / Real.log ↑D)
+Cyclo.Transfer.density_zero :
+  Filter.Tendsto (fun X => ↑(Cyclo.Transfer.exceptionalIndices X).card / ↑X) Filter.atTop (nhds 0)
+Cyclo.Transfer.cube_range {n k p : ℕ} [Fact (Nat.Prime p)] (hn : ¬Cyclo.Transfer.obstruction n) (hk : 2 ≤ k)
+  (hl : k ^ 3 ≤ n) (hp : p = k * n + 1) :
+  (∃ w, IsPrimitiveRoot w k) ∧
+    ∀ (w : ZMod p),
+      IsPrimitiveRoot w k →
+        (minpoly ℤ (Cyclo.Transfer.gaussian k w)).natDegree = n ∧
+          (Real.log ↑k / 576 ≤ Cyclo.Transfer.normalizedMeasure k w n ∧
+              Cyclo.Transfer.normalizedMeasure k w n ≤ Real.log ↑k) ∧
+            Cyclo.cycloMeasure k / 576 ≤ Cyclo.Transfer.normalizedMeasure k w n ∧
+              Cyclo.Transfer.normalizedMeasure k w n ≤ 192 * Cyclo.cycloMeasure k
+'Cyclo.Transfer.second_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.fourth_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.normalized_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.lift_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.chord_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.common_root_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.many_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.finite_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.finite_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.certificate_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.exceptional_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.bad_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.exceptional_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.exceptional_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.relative_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.conjugate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.equals_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.mem_conjugates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.degree_times' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.gaussian_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.samples_eq_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.log_sum_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.log_average_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.log_all_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.gaussian_integral_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.integer_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.exists_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.simultaneous_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.global_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.cube_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclo.Transfer.small_count (X K : ℕ) (hK : ∀ (k : ℕ), ↑k ^ 3 ≤ Real.log ↑X → k ≤ K) :
+  (Cyclo.Transfer.failures Cyclo.Transfer.noTiny X).card ≤ K * (K * X + 1).primeCounting
+Cyclo.Transfer.no_tiny_typical : Cyclo.Transfer.Typical Cyclo.Transfer.noTiny
+Cyclo.Transfer.least_multiplier {n : ℕ} (hn : 0 < n) :
+  Nat.Prime (Cyclo.Transfer.kappa n * n + 1) ∧ ∀ (k : ℕ), Nat.Prime (k * n + 1) → Cyclo.Transfer.kappa n ≤ k
+Cyclo.Transfer.kappa_two {n : ℕ} (hn : 1 < n) (ho : Odd n) : 2 ≤ Cyclo.Transfer.kappa n
+Cyclo.Transfer.generator_spec {n : ℕ} (hn : 0 < n) :
+  IsPrimitiveRoot (Cyclo.Transfer.generator n hn) (Cyclo.Transfer.kappa n)
+Cyclo.Transfer.alpha_degree {n : ℕ} (hn : 1 < n) (ho : Odd n) :
+  IsIntegral ℤ (Cyclo.Transfer.alpha n) ∧ (minpoly ℤ (Cyclo.Transfer.alpha n)).natDegree = n
+Cyclo.Transfer.regular_indices : Cyclo.Transfer.Typical fun n => ¬Cyclo.Transfer.obstruction n ∧ Cyclo.Transfer.noTiny n
+Cyclo.Transfer.range_g {n : ℕ} (ho : Odd n) (hr : ¬Cyclo.Transfer.obstruction n ∧ Cyclo.Transfer.noTiny n)
+  (hc : Cyclo.Transfer.kappa n ^ 3 ≤ n) :
+  (Cyclo.Transfer.torusHeight n ≤ 576 * Cyclo.Transfer.height n ∧
+      Cyclo.Transfer.height n ≤ 192 * Cyclo.Transfer.torusHeight n) ∧
+    Real.log (Real.log ↑n) ≤ 1728 * Cyclo.Transfer.height n ∧
+      Cyclo.Transfer.height n ≤ Real.log ↑(Cyclo.Transfer.kappa n)
+Cyclo.Transfer.cube_suffices (H : Cyclo.Transfer.Typical fun n => Odd n → Cyclo.Transfer.kappa n ^ 3 ≤ n) :
+  Cyclo.Transfer.conjecture922 ∧
+    Cyclo.Transfer.OddBound Cyclo.Transfer.loglog Cyclo.Transfer.height ∧
+      Cyclo.Transfer.OddBound Cyclo.Transfer.height Cyclo.Transfer.logK
+Cyclo.Transfer.polylog_cube (H : Cyclo.Transfer.OddBound Cyclo.Transfer.logK Cyclo.Transfer.loglog) :
+  Cyclo.Transfer.Typical fun n => Odd n → Cyclo.Transfer.kappa n ^ 3 ≤ n
+Cyclo.Transfer.joint_iff :
+  Cyclo.Transfer.conjecture922 ∧ Cyclo.Transfer.conjectureG ↔
+    Cyclo.Transfer.OddBound Cyclo.Transfer.logK Cyclo.Transfer.loglog
+Cyclo.Transfer.prime_window_iff :
+  Cyclo.Transfer.primeWindow ↔ Cyclo.Transfer.OddBound Cyclo.Transfer.logK Cyclo.Transfer.loglog
+Cyclo.Transfer.one_sided_iff :
+  Cyclo.Transfer.OddBound Cyclo.Transfer.torusHeight Cyclo.Transfer.height ∧
+      Cyclo.Transfer.OddBound Cyclo.Transfer.height Cyclo.Transfer.loglog ↔
+    Cyclo.Transfer.conjecture922 ∧ Cyclo.Transfer.conjectureG
+Cyclo.Transfer.joint_prime_window :
+  Cyclo.Transfer.conjecture922 ∧ Cyclo.Transfer.conjectureG ↔ Cyclo.Transfer.primeWindow
+'Cyclo.Transfer.small_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.no_tiny_typical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.least_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.kappa_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.generator_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.alpha_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.regular_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.range_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.cube_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.polylog_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.joint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.prime_window_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.one_sided_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.joint_prime_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclo.Intersection.real_sum {d k : ℕ} (v : Fin k → Cyclo.Vec d) (x : Cyclo.Torus d) :
+  ↑(Cyclo.sumAt (Cyclo.Intersection.diffs v) x).re = Cyclo.sumAt (Cyclo.Intersection.diffs v) x
+Cyclo.Intersection.first_le {d k : ℕ} (v : Fin k → Cyclo.Vec d) (hv : Function.Injective v) :
+  ∫ (x : Cyclo.Torus d), (Cyclo.sumAt (Cyclo.Intersection.diffs v) x).re ≤ 1
+Cyclo.Intersection.second_ge {d k : ℕ} (v : Fin k → Cyclo.Vec d) :
+  ↑k ≤ ∫ (x : Cyclo.Torus d), (Cyclo.sumAt (Cyclo.Intersection.diffs v) x).re ^ 2
+Cyclo.Intersection.interval_real {d k : ℕ} (hk : 2 ≤ k) (v : Fin k → Cyclo.Vec d) (hv : Function.Injective v) {r : ℝ}
+  (hr : 0 ≤ r) (hr' : r ≤ ↑k) : ∃ x, Cyclo.sumAt (Cyclo.Intersection.diffs v) x = ↑r
+Cyclo.Intersection.reflection {k : ℕ} (hk : 0 < k) {z : ℂ} (hz : IsPrimitiveRoot z k) :
+  ∃ f, ∀ (i : Fin k), f (z ^ ↑i) = z ^ ↑i - z ^ ↑i.rev
+Cyclo.Intersection.realize_diffs {k : ℕ} (hk : 0 < k) (x : Cyclo.Torus k.totient) :
+  ∃ y, Cyclo.sumAt (Cyclo.vector k) y = Cyclo.sumAt (Cyclo.Intersection.diffs (Cyclo.vector k)) x
+Cyclo.Intersection.real_interval {k : ℕ} (hk : 2 ≤ k) {r : ℝ} (hr : 0 ≤ r) (hr' : r ≤ ↑k) :
+  ∃ y, Cyclo.sumAt (Cyclo.vector k) y = ↑r
+Cyclo.Intersection.torus_point {k : ℕ} (hk : 0 < k) :
+  ∃ x, (∀ (j : Fin k.totient), ‖x j‖ = 1) ∧ -1 + ∑ i, ∏ j, x j ^ Cyclo.vector k i j = 0
+Cyclo.Transfer.uniform_upper {p k n : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hk : 1 ≤ k) (hp : p = k * n + 1)
+  (hw : IsPrimitiveRoot w k) : Cyclo.Transfer.normalizedMeasure k w n ≤ Real.log ↑k
+Cyclo.Transfer.corrected_upper {p k n : ℕ} [Fact (Nat.Prime p)] {w : ZMod p} (hk : 3 ≤ k) (hp : p = k * n + 1)
+  (hw : IsPrimitiveRoot w k) : Cyclo.Transfer.normalizedMeasure k w n ≤ Real.log ↑k / 2 - (↑k - 1) / (2 * (↑p - 1))
+Cyclo.Transfer.uniform_asymptotic (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ {n p : ℕ} [inst : Fact (Nat.Prime p)],
+      p = k * n + 1 →
+        ∀ (w : ZMod p), IsPrimitiveRoot w k → Cyclo.Transfer.normalizedMeasure k w n ≤ (1 + ε) * Cyclo.cycloMeasure k
+Cyclo.Transfer.pointwise_upper {n : ℕ} (hn : 1 < n) (ho : Odd n) :
+  Cyclo.Transfer.height n ≤ 192 * Cyclo.Transfer.torusHeight n
+Cyclo.Transfer.upper_almost (ε : ℝ) (hε : 0 < ε) :
+  Cyclo.Transfer.Typical fun n => Odd n → Cyclo.Transfer.height n ≤ (1 + ε) * Cyclo.Transfer.torusHeight n
+Cyclo.Transfer.comparison_iff_lower :
+  Cyclo.Transfer.conjecture922 ↔ Cyclo.Transfer.OddBound Cyclo.Transfer.torusHeight Cyclo.Transfer.height
+'Cyclo.Intersection.real_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Intersection.first_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Intersection.second_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Intersection.interval_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Intersection.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Intersection.realize_diffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Intersection.real_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Intersection.torus_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.uniform_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.corrected_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.uniform_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.pointwise_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.upper_almost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Transfer.comparison_iff_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Imported Cyclo, 39 targets
-Reachable declarations 64445, including 231 in Cyclo
+Imported Cyclo, 101 targets
+Reachable declarations 67319, including 481 in Cyclo
 Reachable axioms [Quot.sound, Classical.choice, propext]
 PASS Cyclo.chord
 PASS Cyclo.energy_bound
@@ -192,6 +419,68 @@ PASS Cyclo.Normal.even_limit
 PASS Cyclo.Normal.odd_limit
 PASS Cyclo.Normal.even_law
 PASS Cyclo.Normal.odd_law
+PASS Cyclo.Transfer.second_mod
+PASS Cyclo.Transfer.fourth_mod
+PASS Cyclo.Transfer.normalized_energy
+PASS Cyclo.Transfer.energy_eq
+PASS Cyclo.Transfer.lift_polynomial
+PASS Cyclo.Transfer.chord_lift
+PASS Cyclo.Transfer.common_root_power
+PASS Cyclo.Transfer.many_dvd
+PASS Cyclo.Transfer.finite_energy
+PASS Cyclo.Transfer.finite_bounds
+PASS Cyclo.Transfer.comparison
+PASS Cyclo.Transfer.certificate_bounds
+PASS Cyclo.Transfer.exceptional_dvd
+PASS Cyclo.Transfer.bad_product
+PASS Cyclo.Transfer.exceptional_bound
+PASS Cyclo.Transfer.exceptional_log
+PASS Cyclo.Transfer.relative_density
+PASS Cyclo.Transfer.conjugate_iff
+PASS Cyclo.Transfer.equals_iff
+PASS Cyclo.Transfer.mem_conjugates
+PASS Cyclo.Transfer.degree_times
+PASS Cyclo.Transfer.gaussian_degree
+PASS Cyclo.Transfer.samples_eq_roots
+PASS Cyclo.Transfer.log_sum_mod
+PASS Cyclo.Transfer.log_average_mod
+PASS Cyclo.Transfer.log_all_mod
+PASS Cyclo.Transfer.gaussian_integral_int
+PASS Cyclo.Transfer.integer_average
+PASS Cyclo.Transfer.exists_generator
+PASS Cyclo.Transfer.direct
+PASS Cyclo.Transfer.simultaneous_comparison
+PASS Cyclo.Transfer.global_count
+PASS Cyclo.Transfer.density_zero
+PASS Cyclo.Transfer.cube_range
+PASS Cyclo.Transfer.small_count
+PASS Cyclo.Transfer.no_tiny_typical
+PASS Cyclo.Transfer.least_multiplier
+PASS Cyclo.Transfer.kappa_two
+PASS Cyclo.Transfer.generator_spec
+PASS Cyclo.Transfer.alpha_degree
+PASS Cyclo.Transfer.regular_indices
+PASS Cyclo.Transfer.range_g
+PASS Cyclo.Transfer.cube_suffices
+PASS Cyclo.Transfer.polylog_cube
+PASS Cyclo.Transfer.joint_iff
+PASS Cyclo.Transfer.prime_window_iff
+PASS Cyclo.Transfer.one_sided_iff
+PASS Cyclo.Transfer.joint_prime_window
+PASS Cyclo.Intersection.real_sum
+PASS Cyclo.Intersection.first_le
+PASS Cyclo.Intersection.second_ge
+PASS Cyclo.Intersection.interval_real
+PASS Cyclo.Intersection.reflection
+PASS Cyclo.Intersection.realize_diffs
+PASS Cyclo.Intersection.real_interval
+PASS Cyclo.Intersection.torus_point
+PASS Cyclo.Transfer.uniform_upper
+PASS Cyclo.Transfer.corrected_upper
+PASS Cyclo.Transfer.uniform_asymptotic
+PASS Cyclo.Transfer.pointwise_upper
+PASS Cyclo.Transfer.upper_almost
+PASS Cyclo.Transfer.comparison_iff_lower
 All selected proofs replayed in the fresh Lean kernel.
 
 SHA-256 digests of Lean sources
@@ -221,5 +510,24 @@ e1d45fc677fbbffc03d21f9d512f13acef329e62327ec4ae1870854e2db09ff4  Cyclo/Normal/A
 07713c71188ded9ebc4f96f8e8b03d4fd0cb5076e7e8f23a1cd9b657392f8b61  Cyclo/Normal/Product.lean
 e293016fd7f05184b317d19e7e8ac19233a0f50ef53b5182f93dda8485f8ff82  Cyclo/Normal/Limit.lean
 716a9f78acd7bf1ee59def9a15e9892fbea2f584f4ca912c40469e04d3b4cb31  Cyclo/Normal/Law.lean
-29023fee9147949f9a32321fcea8bd01520640d0349c8e419ea60ff7d0c480fa  Cyclo.lean
+f25dfc36c8c6284bec8e9cbf0181d30a7289084b91f2e95170da9a09db81be9b  Cyclo/Transfer/Moments.lean
+17bab5516066dfcf870e996f9c68acd8445ae9138bb0ca4f829b1095d42e2d2c  Cyclo/Transfer/Normalize.lean
+13211abb9315e00d722359cb7fd85f66415ef29c73be24986e7022a3f4c29498  Cyclo/Transfer/Orbit.lean
+4db63357aef7bce9f211c1f106945ba7182a4f9f8dd643f69591ecdd9baf19ef  Cyclo/Transfer/Fibers.lean
+f42c434921649bb3e2a8e5dae5a3a53ea4c53300ede7080e8e2eaec85b90379d  Cyclo/Transfer/Conjugates.lean
+f9063453f96635b3dbc62a870cb4934a9556fe2d6da242704bafca118a96606b  Cyclo/Transfer/Integer.lean
+db32d312e66b8fceb0de8f85c681e9fbfd65966b4e76bdaff26803815a24dcd9  Cyclo/Transfer/Resultant.lean
+38a85e87d8094304740fd46639ce9e60957756f3b47c35139a83690b0d42ff05  Cyclo/Transfer/Multiplicity.lean
+f5439535cc255472235cd01b289da211f3027fde96011f8b12b7e10ca1d4b3b9  Cyclo/Transfer/Estimate.lean
+bde56267c08f0e4b25bea4d43c899c5de382a5776201c6b86c9ade91bdfe8469  Cyclo/Transfer/Comparison.lean
+7d1ea4ed94afa07dfe729f2d3c3c9ed2d9011597192f9fe082798622cc7d1f8c  Cyclo/Transfer/Certificate.lean
+6afb26d3a3381cef9b8650d64492244b05af250d589b7d0b268e994b24c6919c  Cyclo/Transfer/Primes.lean
+152f06033c71911bf4d4c43e2ad6c27114571b17592e79aa9ca710199fc2ffd3  Cyclo/Transfer/Exceptional.lean
+3f1002ac6d0acb75b86d8810e0e3986a51336ca91234da7cf2757c8e0027a101  Cyclo/Transfer/Range.lean
+732dbae078648bdc2eec412ac401202891002a6ce369ce63bc0ee2da39638302  Cyclo/Transfer/Density.lean
+41b633da3765ca2d52136aa791782a8df1430d7ca62145f263ce15c56ef2db8e  Cyclo/Transfer/Typical.lean
+9e0d889a9971d24693f5cc55a1fcc9923c6551a6aefd6012c99e4728bec10a54  Cyclo/Transfer/Reduction.lean
+f5525f15ccbf260d351f1f3be3f94453be42d0d5b25a79b80338efefc7f4040f  Cyclo/Transfer/Upper.lean
+377000b24714a858c6efdf005e4eb2698d31b5ec56633c73a916e9883ed93e15  Cyclo/Intersection.lean
+25012effd12888a10b10f9f03cffda5a3a0e12924d3ba71fb58e72d327ba1a67  Cyclo.lean
 37d3099836a81cfa067a2f0f5df6105b62c230bfb21130540eec114444638c56  Verify.lean

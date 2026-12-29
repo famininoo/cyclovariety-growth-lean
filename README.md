@@ -4,7 +4,7 @@ For unrestricted integer orders $k\to\infty$ we prove the sharp leading asymptot
 $$
    \lim_{k\to\infty}\frac{m(C_k)}{\log k}=\frac12 .
 $$
-See [the proof](ASYMPTOTIC.md) and [the Lean limit theorem](Cyclo/Sharp/Asymptotic.lean). The argument uses independent cyclotomic blocks and a finite trigonometric test at the origin. No condition on the number or sizes of the prime factors is imposed.
+See [the proof](ASYMPTOTIC.md) and [the Lean limit theorem](Cyclo/Sharp/Asymptotic.lean). The argument uses independent cyclotomic blocks and a finite trigonometric test at the origin. No condition on the number or sizes of the prime factors is imposed. This answers [Question 10(vi)](https://arxiv.org/pdf/2507.09303#page=56) on first-order growth.
 
 The normalized walks also have [weak Gaussian limits](NORMAL.md) for all even and odd orders, with an explicit error bound for each test direction. See [the formal probability statements](Cyclo/Normal/Law.lean).
 
@@ -15,7 +15,17 @@ $$
    \frac{\log k}{192}\ \le\ m(C_k)\ \le\ \frac{\log(k+1)}{2}.}
 $$
 
-The application to $k=\kappa(n)$ therefore needs no restriction on the distribution of the least prime in an arithmetic progression. In fact [conjecture_9_2_1](Cyclo/Result.lean) allows an arbitrary index function. The bound concerns the torus measure $m(C_k)$. Comparing this measure with the finite Gaussian period in Conjecture 9.2.2, or deducing Conjecture G on the size of the latter, requires separate arguments.
+The application to $k=\kappa(n)$ therefore needs no restriction on the distribution of the least prime in an arithmetic progression. In fact [conjecture_9_2_1](Cyclo/Result.lean) allows an arbitrary index function. The bound concerns the torus measure $m(C_k)$.
+
+## A point on every unit torus
+
+For every $k\ge2$ the image of $F_k$ on the unit torus contains the entire real interval $[0,k]$. In particular $C_k$ meets the unit torus for every $k\ge1$, with $x_0=-1$. This answers [Question 10(iii)](https://arxiv.org/pdf/2507.09303#page=56). See [the reflection argument](INTERSECTION.md) and [the Lean proof](Cyclo/Intersection.lean).
+
+## A range of Conjecture 9.2.2
+
+For $p=kn+1$ prime we also treat actual Gaussian periods, including their integral minimal polynomials. The [finite-field comparison](FINITE.md) holds outside one density-zero set of indices $n$ simultaneously for every $k\ge2$ with $k^3\le n$. For fixed $k$, the product of all primes where the additive energy of the order-$k$ subgroup exceeds $4k^2$ is at most $4^{k^2}$. See [the product estimate](Cyclo/Transfer/Primes.lean) and [the density theorem](Cyclo/Transfer/Density.lean).
+
+The [upper bound](Cyclo/Transfer/Upper.lean) holds without a cutoff, with comparison factor $1+\varepsilon$ for all sufficiently large $k$. For the least multiplier, we prove that **Conjectures 9.2.2 and G together** are equivalent to the existence of a fixed positive integer $d$ such that almost every odd $n$ has a prime $kn+1$ with $k\le(\log n)^d$. See [the reduction](PRIMES.md) and [the formal equivalence](Cyclo/Transfer/Reduction.lean). This prime-distribution problem and the unrestricted conjectures remain open here.
 
 ## Precise object
 
