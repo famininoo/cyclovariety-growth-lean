@@ -16,3 +16,11 @@ Cyclo.cyclovariety_growth
 Cyclo.cyclovariety_cutoff
 Cyclo.conjecture_9_2_1
 Cyclo.logarithmic_slope
+Cyclo.decompose
+Cyclo.from_samples
+Cyclo.Sharp.large_factor
+Cyclo.Sharp.block_decay
+Cyclo.Sharp.sampled
+Cyclo.explicit_lower
+Cyclo.eventual_lower
+Cyclo.asymptotic

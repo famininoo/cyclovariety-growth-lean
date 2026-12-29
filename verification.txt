@@ -59,9 +59,53 @@ Cyclo.logarithmic_slope {δ : ℝ} (hδ : 0 < δ) (hu : δ ≤ 1) (k : ℕ) (hk 
 'Cyclo.cyclovariety_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cyclo.conjecture_9_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cyclo.logarithmic_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cyclo.decompose {k r m : ℕ} (hk : k = (r + 1) * m) (hm : 0 < m) (hd : r * m.totient ≤ k.totient) :
+  ∃ v w,
+    (∀ (i : Fin r), Cyclo.Circular (v i)) ∧
+      (∀ (i : Fin r) (j : Fin m), v i j ≠ 0) ∧
+        Cyclo.Circular w ∧
+          (∀ (x : Cyclo.Torus k.totient), Cyclo.sumAt (Cyclo.vector k) x = ∑ i, Cyclo.sumAt (v i) x + Cyclo.sumAt w x) ∧
+            ∀ (f : Fin r → ℂ → ℂ),
+              (∀ (i : Fin r), Continuous (f i)) →
+                ∫ (x : Cyclo.Torus k.totient), ∏ i, f i (Cyclo.sumAt (v i) x) =
+                  ∏ i, ∫ (x : Cyclo.Torus k.totient), f i (Cyclo.sumAt (v i) x)
+Cyclo.from_samples {k d N : ℕ} (v : Fin k → Cyclo.Vec d) {t : ℝ} (hN : 8 < N) (ht : 0 < t) (hs : 2 * ↑N * t ≤ 1)
+  (h :
+    ∀ (j : ℕ),
+      0 < j → j < N → ‖∫ (x : Cyclo.Torus d), Complex.exp (↑(↑j * t * (Cyclo.sumAt v x).re) * Complex.I)‖ ≤ 1 / ↑N) :
+  (1 - 8 / ↑N) * Real.log (1 / (2 * ↑N * t)) ≤ Cyclo.measure v
+Cyclo.Sharp.large_factor (B : ℕ) :
+  ∀ᶠ (k : ℕ) in Filter.atTop, ∃ r m, B ≤ r ∧ 0 < m ∧ k = (r + 1) * m ∧ r * m.totient ≤ k.totient
+Cyclo.Sharp.block_decay {d m : ℕ} {v : Fin m → Cyclo.Vec d} (h : Cyclo.Circular v) (hv : ∀ (i : Fin m), v i ≠ 0) {t : ℝ}
+  (ht : t ^ 2 * ↑m ≤ 1 / 200) :
+  ‖∫ (x : Cyclo.Torus d), Cyclo.Sharp.cis (t * Cyclo.Sharp.projection v x)‖ ^ 2 ≤ 1 - t ^ 2 * ↑m / 16
+Cyclo.Sharp.sampled {d k N r m : ℕ} {t : ℝ} {v : Fin k → Cyclo.Vec d} {w : Fin m → Cyclo.Vec d}
+  {b : Fin r → Fin m → Cyclo.Vec d} (hm : 0 < m) (hb : ∀ (i : Fin r), Cyclo.Circular (b i))
+  (hn : ∀ (i : Fin r) (j : Fin m), b i j ≠ 0) (hw : Cyclo.Circular w)
+  (he : ∀ (x : Cyclo.Torus d), Cyclo.sumAt v x = ∑ i, Cyclo.sumAt (b i) x + Cyclo.sumAt w x)
+  (hind :
+    ∀ (f : Fin r → ℂ → ℂ),
+      (∀ (i : Fin r), Continuous (f i)) →
+        ∫ (x : Cyclo.Torus d), ∏ i, f i (Cyclo.sumAt (b i) x) = ∏ i, ∫ (x : Cyclo.Torus d), f i (Cyclo.sumAt (b i) x))
+  (hN : 0 < N) (ht : 0 ≤ t) (hu : t ^ 2 * ↑m ≤ 1 / 200) (hl : 64 * ↑N ^ 2 ≤ ↑r * (t ^ 2 * ↑m))
+  (hu' : 16 * ↑N ^ 2 * (t ^ 2 * ↑m) ≤ 1) : ‖Cyclo.Sharp.cf v t‖ ≤ 1 / ↑N
+Cyclo.explicit_lower {k N : ℕ} (hN : 8 < N) {r m : ℕ} (hr : Cyclo.Sharp.needed N ≤ r) (hm : 0 < m)
+  (hk : k = (r + 1) * m) (hd : r * m.totient ≤ k.totient) :
+  (1 - 8 / ↑N) * (Real.log ↑k / 2 - Real.log (32 * ↑N ^ 2)) ≤ Cyclo.cycloMeasure k
+Cyclo.eventual_lower (N : ℕ) (hN : 8 < N) :
+  ∀ᶠ (k : ℕ) in Filter.atTop, (1 - 8 / ↑N) * (Real.log ↑k / 2 - Real.log (32 * ↑N ^ 2)) ≤ Cyclo.cycloMeasure k
+Cyclo.asymptotic : Filter.Tendsto (fun k => Cyclo.cycloMeasure k / Real.log ↑k) Filter.atTop (nhds (1 / 2))
+'Cyclo.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.from_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Sharp.large_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Sharp.block_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.Sharp.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.explicit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.eventual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cyclo.asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Imported Cyclo, 18 targets
-Reachable declarations 52419, including 62 in Cyclo
+Imported Cyclo, 26 targets
+Reachable declarations 58957, including 146 in Cyclo
 Reachable axioms [Quot.sound, Classical.choice, propext]
 PASS Cyclo.chord
 PASS Cyclo.energy_bound
@@ -81,6 +125,14 @@ PASS Cyclo.cyclovariety_growth
 PASS Cyclo.cyclovariety_cutoff
 PASS Cyclo.conjecture_9_2_1
 PASS Cyclo.logarithmic_slope
+PASS Cyclo.decompose
+PASS Cyclo.from_samples
+PASS Cyclo.Sharp.large_factor
+PASS Cyclo.Sharp.block_decay
+PASS Cyclo.Sharp.sampled
+PASS Cyclo.explicit_lower
+PASS Cyclo.eventual_lower
+PASS Cyclo.asymptotic
 All selected proofs replayed in the fresh Lean kernel.
 
 SHA-256 digests of Lean sources
@@ -92,5 +144,15 @@ a3765757ea5818f8341d304376f44a9ae0d56bb0065005f385d18eee549963b3  Cyclo/Minorant
 4c8140ab02df43e7d29cb713e22d11212ccdfb6d0962bcece1441d139f64efee  Cyclo/Moments.lean
 b1879faab308c3395595592cdb2f5b0eae2f50b857b42ed8c8437396422a0383  Cyclo/Growth.lean
 3e8296d6b4e011079b0db9342f92b646f42cf4d201cc406f33840f21f71a3a83  Cyclo/Result.lean
-469a51413cad662ef8704df3149a101e862362c655152ca1556f72c566e7d0f0  Cyclo.lean
+83e2430827ae7c07fc7ad87182f89f46aafd9e80513d1d699f61462cc2ccd30a  Cyclo/BlockField.lean
+86969f897b4292c2525a6aad2c1627319812f75ec55445aacf3cdd43c5e1efe8  Cyclo/BlockHaar.lean
+4638de7ba1ba38b525141faa95b839d617d4bb6415ab44e34c0b5ebdff6210f2  Cyclo/Block.lean
+7450164a1e6af7f422913ca9254b167347a142e855b4dec7b600eeab524165c9  Cyclo/Frequency.lean
+33ccc5fac384ca81406e5ddbc425fad29f506789be869e10ddeefe3528d085a6  Cyclo/Sharp/Factors.lean
+06993f83d689b4172f1ee00981cd281c91ca2ab556ebac1009047bf7d885dda7  Cyclo/Sharp/Parameters.lean
+a963767b0adef41097ebb034acc4864e035c653ced2b49e9b1c2eb865bb0a4a6  Cyclo/Sharp/Decay.lean
+ae7a2ca883b38c1901ac58c27ec2866d2b4250de59d69858365cfb5a5efefcf2  Cyclo/Sharp/Variance.lean
+cb016c3a86a388d966667c78624d48dd56c4690bef5ea34cfb362d39ceecfeef  Cyclo/Sharp/Product.lean
+414bcdcfb68877ce2a0651bf78186e7aaac60b727cbdd6684f3eca9abe86eece  Cyclo/Sharp/Asymptotic.lean
+bb48999880895d91c71d372c6776a19293f0de10dee3a7bc93dcf706a86c2e66  Cyclo.lean
 37d3099836a81cfa067a2f0f5df6105b62c230bfb21130540eec114444638c56  Verify.lean
